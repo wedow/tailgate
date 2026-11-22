@@ -1,0 +1,19 @@
+// Merge into each customer's existing tailnet policy; do not replace it blindly.
+// Replace example.com with a domain/capability namespace you control.
+{
+  "tagOwners": {
+    "tag:app": ["autogroup:admin"],
+  },
+  "grants": [
+    {
+      "src": ["autogroup:member"],
+      "dst": ["tag:app"],
+      "ip": ["tcp:80"],
+      "app": {
+        "example.com/cap/access": [
+          {"role": "editor", "projects": ["default"]},
+        ],
+      },
+    },
+  ],
+}

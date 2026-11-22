@@ -1,0 +1,27 @@
+[Unit]
+Description=Socket-activated backend for tenant %i
+Requires=app@%i.socket
+After=app@%i.socket
+
+[Service]
+Type=simple
+User=app-%i
+Group=app-%i
+# Adapt this launcher to your backend; see docs/BACKEND.md.
+ExecStart=/usr/local/libexec/app-start %i
+WorkingDirectory=/var/lib/app/%i
+Restart=on-failure
+RestartSec=1s
+UMask=0077
+NoNewPrivileges=true
+CapabilityBoundingSet=
+ProtectSystem=strict
+ReadWritePaths=/var/lib/app/%i
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+PrivateNetwork=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX

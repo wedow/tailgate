@@ -1,0 +1,17 @@
+[Unit]
+Description=Activation socket for tenant %i
+After=systemd-tmpfiles-setup.service
+
+[Socket]
+ListenStream=/run/app/%i.sock
+SocketUser=tailgate
+SocketGroup=tailgate
+SocketMode=0600
+DirectoryMode=0750
+FileDescriptorName=http
+Accept=no
+Service=app@%i.service
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

@@ -1,0 +1,32 @@
+[Unit]
+Description=Shared multi-tailnet ingress gateway
+Wants=network-online.target
+After=network-online.target systemd-tmpfiles-setup.service
+
+[Service]
+Type=simple
+User=tailgate
+Group=tailgate
+StateDirectory=tailgate
+StateDirectoryMode=0700
+ExecStart=/usr/local/bin/tailgate -config /etc/tailgate/config.json
+# Supply enrollment variables securely for initial enrollment, then omit
+# auth_key_env from config when using persisted identity on later restarts.
+EnvironmentFile=-/etc/tailgate/enrollment.env
+Restart=on-failure
+RestartSec=2s
+LimitNOFILE=65536
+UMask=0077
+NoNewPrivileges=true
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target
